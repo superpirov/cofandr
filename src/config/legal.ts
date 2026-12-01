@@ -13,15 +13,11 @@ export type LegalDocument = {
   sections: LegalSection[];
 };
 
-const seller = {
-  name: "[ИП ФАМИЛИЯ ИМЯ ОТЧЕСТВО]",
-  inn: "[ИНН]",
-  ogrnip: "[ОГРНИП]",
-  address: "[ЮРИДИЧЕСКИЙ АДРЕС]",
-  email: "hello@example.com",
-};
+import { site } from "./site";
 
-const updated = "17 ноября 2026 г.";
+const seller = site.seller;
+
+const updated = "1 декабря 2026 г.";
 
 export const legalDocuments: LegalDocument[] = [
   {
@@ -35,7 +31,7 @@ export const legalDocuments: LegalDocument[] = [
       {
         title: "1. Оператор",
         paragraphs: [
-          `Оператор персональных данных: ${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}, адрес: ${seller.address}. Контакт для вопросов об обработке данных: ${seller.email}.`,
+          `Оператор персональных данных: ${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}. Контакт для вопросов об обработке данных: ${seller.email}.`,
         ],
       },
       {
@@ -119,7 +115,7 @@ export const legalDocuments: LegalDocument[] = [
       {
         title: "1. Стороны и предмет",
         paragraphs: [
-          `Исполнитель: ${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}, адрес: ${seller.address}. Заказчик — дееспособное физическое лицо, оплатившее выбранный тариф.`,
+          `Исполнитель: ${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}. Заказчик — дееспособное физическое лицо, оплатившее выбранный тариф.`,
           "Исполнитель предоставляет доступ к авторской информационно-образовательной программе «КофеСтарт» в объёме выбранного тарифа, а Заказчик оплачивает доступ.",
         ],
       },
@@ -178,7 +174,8 @@ export const legalDocuments: LegalDocument[] = [
       {
         title: "10. Реквизиты",
         paragraphs: [
-          `${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}, ${seller.address}, email: ${seller.email}.`,
+          `${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}, email: ${seller.email}.`,
+          `Банковские реквизиты: р/с ${seller.bank.account} в ${seller.bank.name}, БИК ${seller.bank.bik}, к/с ${seller.bank.corrAccount}, ИНН банка ${seller.bank.inn}. Адрес банка: ${seller.bank.address}.`,
         ],
       },
     ],
@@ -189,8 +186,7 @@ export const legalDocuments: LegalDocument[] = [
     shortTitle: "Согласие на обработку данных",
     updated,
     intro:
-      "Отправляя обращение в поддержку или оплачивая программу, пользователь подтверждает согласие на обработку персональных данных на условиях ниже. Согласие даётся оператору: " +
-      `${seller.name}, ИНН ${seller.inn}.`,
+      `Отправляя обращение в поддержку или оплачивая программу, пользователь подтверждает согласие на обработку персональных данных на условиях ниже. Согласие даётся оператору: ${seller.name}, ИНН ${seller.inn}, ОГРНИП ${seller.ogrnip}.`,
     sections: [
       {
         title: "1. Объём данных",

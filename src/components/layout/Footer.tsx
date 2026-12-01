@@ -94,7 +94,6 @@ export function Footer() {
               <p className="text-fg">{site.seller.name}</p>
               <p>ИНН {site.seller.inn}</p>
               <p>ОГРНИП {site.seller.ogrnip}</p>
-              <p>{site.seller.address}</p>
               <p>
                 <a
                   href={`mailto:${site.seller.email}`}
@@ -102,6 +101,15 @@ export function Footer() {
                 >
                   {site.seller.email}
                 </a>
+              </p>
+              <p className="pt-3 text-xs leading-relaxed text-muted">
+                Р/с {site.seller.bank.account}
+                <br />
+                {site.seller.bank.name}
+                <br />
+                БИК {site.seller.bank.bik} · к/с {site.seller.bank.corrAccount}
+                <br />
+                ИНН банка {site.seller.bank.inn}
               </p>
             </address>
           </div>
