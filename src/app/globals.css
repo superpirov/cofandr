@@ -11,19 +11,32 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
+  /* Акцентный шрифт брендбука — только заголовки. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
   ::selection {
-    background: rgba(199, 165, 107, 0.28);
-    color: #fff;
+    background: rgba(237, 113, 29, 0.3);
+    color: var(--color-fg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -49,42 +62,46 @@
 
 @layer components {
   .h-display {
-    font-size: clamp(2.375rem, 5.4vw, 5.25rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 3.25rem);
     line-height: 0.98;
-    letter-spacing: -0.035em;
-    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    text-transform: uppercase;
     text-wrap: balance;
   }
 
   .h-section {
-    font-size: clamp(1.875rem, 3.6vw, 3.5rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.7vw, 2.375rem);
     line-height: 1.04;
-    letter-spacing: -0.03em;
-    font-weight: 500;
+    letter-spacing: 0.012em;
+    font-weight: 400;
+    text-transform: uppercase;
     text-wrap: balance;
   }
 
   .h-card {
-    font-size: clamp(1.375rem, 1.8vw, 2rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+    line-height: 1.12;
+    letter-spacing: 0.015em;
+    font-weight: 400;
+    text-transform: uppercase;
   }
 
   .eyebrow {
     font-size: 0.6875rem;
     line-height: 1;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    font-weight: 600;
-    color: var(--color-gold);
+    font-weight: 500;
+    color: var(--color-fg);
   }
 
-  .serif-accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+  .display-accent {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
   }
 
   .noise {
@@ -96,17 +113,47 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.06;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
+    mix-blend-mode: multiply;
   }
 
   .hairline {
     border-color: var(--color-line);
   }
 
-  .gold-rule {
-    background: linear-gradient(90deg, transparent, rgba(199, 165, 107, 0.6), transparent);
+  .accent-rule {
+    background: linear-gradient(90deg, transparent, rgba(237, 113, 29, 0.7), transparent);
+  }
+
+  /* Тёмные блоки брендбука: графит + жёлтый. */
+  .theme-ink {
+    --color-bg: #2d2d2d;
+    --color-accent: #f1ec8a;
+    --color-accent-hover: #e6e07a;
+    --color-accent-strong: #f1ec8a;
+    --color-fg: #f1ec8a;
+    --color-muted: rgba(241, 236, 138, 0.76);
+    --color-dim: rgba(241, 236, 138, 0.56);
+    --color-line: rgba(241, 236, 138, 0.2);
+    --color-line-strong: rgba(241, 236, 138, 0.38);
+    --color-surface: #3a3a3a;
+    --color-surface-hover: #444444;
+  }
+
+  /* Синий блок брендбука: синий + жёлтый. */
+  .theme-blue {
+    --color-bg: #4d6080;
+    --color-accent: #f1ec8a;
+    --color-accent-hover: #e6e07a;
+    --color-accent-strong: #f1ec8a;
+    --color-fg: #f1ec8a;
+    --color-muted: rgba(241, 236, 138, 0.8);
+    --color-dim: rgba(241, 236, 138, 0.62);
+    --color-line: rgba(241, 236, 138, 0.26);
+    --color-line-strong: rgba(241, 236, 138, 0.44);
+    --color-surface: rgba(255, 255, 255, 0.08);
+    --color-surface-hover: rgba(255, 255, 255, 0.14);
   }
 
   .prose-legal {
@@ -116,19 +163,24 @@
   }
 
   .prose-legal h2 {
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--color-fg);
     font-size: 1.25rem;
     line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 500;
     margin-top: 2.5rem;
     margin-bottom: 0.875rem;
   }
 
   .prose-legal h3 {
+    font-family: var(--font-sans);
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--color-fg);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     margin-top: 1.75rem;
     margin-bottom: 0.5rem;
   }
@@ -148,8 +200,9 @@
   }
 
   .prose-legal a {
-    color: var(--color-gold);
+    color: var(--color-fg);
     text-decoration: underline;
+    text-decoration-color: var(--color-accent);
     text-underline-offset: 3px;
   }
 }

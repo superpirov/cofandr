@@ -8,7 +8,10 @@ import { about } from "@/config/content";
 
 export function About() {
   return (
-    <section id="about" className="py-20 sm:py-24 lg:py-32">
+    <section
+      id="about"
+      className="border-y border-line bg-bg-soft py-20 sm:py-24 lg:py-32"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <Reveal className="relative">
@@ -25,7 +28,7 @@ export function About() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <p className="mt-7 text-[13px] uppercase tracking-[0.14em] text-gold">
+              <p className="mt-7 text-[13px] uppercase tracking-[0.14em] text-fg">
                 {about.positioning}
               </p>
 
@@ -37,14 +40,14 @@ export function About() {
             </Reveal>
 
             <Reveal delay={0.14}>
-              <div className="mt-9 rounded-[20px] border border-line bg-surface/40 p-6 sm:p-7">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-dim">
+              <div className="mt-9 rounded-[20px] border border-line bg-bg p-6 sm:p-7">
+                <h3 className="font-sans text-[11px] font-semibold normal-case tracking-[0.18em] text-dim">
                   Подтверждённые достижения
                 </h3>
                 <ul className="mt-5 space-y-3">
                   {about.achievements.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-sm text-muted">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-gold/30 text-gold">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-accent/30 text-accent">
                         <Check className="size-3" strokeWidth={2} />
                       </span>
                       {item}
@@ -55,8 +58,8 @@ export function About() {
             </Reveal>
 
             <Reveal delay={0.2}>
-              <blockquote className="mt-10 border-l border-gold/40 pl-6">
-                <p className="font-serif text-[clamp(1.35rem,2.4vw,1.9rem)] italic leading-[1.35] text-fg">
+              <blockquote className="mt-10 border-l-2 border-accent pl-6">
+                <p className="font-sans text-[clamp(1.15rem,2vw,1.5rem)] font-medium leading-[1.4] text-fg">
                   «{about.quote}»
                 </p>
               </blockquote>

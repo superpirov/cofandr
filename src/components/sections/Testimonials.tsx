@@ -27,13 +27,13 @@ export function Testimonials() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((item, index) => (
               <Reveal key={`${item.name}-${index}`} delay={index * 0.05}>
-                <figure className="flex h-full flex-col rounded-[20px] border border-line bg-surface/40 p-6 transition-colors duration-300 hover:border-white/20 hover:bg-surface sm:p-7">
-                  <Quote className="size-5 text-gold/60" strokeWidth={1.5} />
+                <figure className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-7">
+                  <Quote className="size-5 text-accent" strokeWidth={1.5} />
                   <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-fg/90">
                     {item.quote}
                   </blockquote>
                   {item.result ? (
-                    <p className="mt-5 text-[13px] text-gold">{item.result}</p>
+                    <p className="mt-5 text-[13px] text-accent">{item.result}</p>
                   ) : null}
                   <figcaption className="mt-6 border-t border-line pt-5">
                     <p className="text-sm font-medium">{item.name}</p>
@@ -52,13 +52,13 @@ export function Testimonials() {
                 const Icon = proofIcons[index] ?? MapPin;
                 return (
                   <Reveal key={point.title} delay={index * 0.06}>
-                    <article className="h-full rounded-[20px] border border-line bg-surface/40 p-6 transition-colors duration-300 hover:border-white/20 hover:bg-surface sm:p-7">
+                    <article className="h-full rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-7">
                       <Icon
-                        className="size-5 text-gold/80"
+                        className="size-5 text-accent"
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
-                      <h3 className="mt-5 text-lg font-medium tracking-[-0.01em]">
+                      <h3 className="mt-5 font-sans text-lg font-medium normal-case tracking-[-0.01em]">
                         {point.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -76,7 +76,7 @@ export function Testimonials() {
                 результатом на{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-gold underline underline-offset-4"
+                  className="text-accent underline underline-offset-4"
                 >
                   {site.email}
                 </a>

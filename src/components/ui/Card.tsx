@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  default: "border border-line bg-surface/50",
-  highlight: "border border-gold/30 bg-surface shadow-gold",
-  flat: "border border-line bg-bg-soft",
+  default: "border border-line bg-surface",
+  highlight: "border border-accent bg-surface shadow-accent",
+  flat: "border border-line bg-bg",
   ghost: "border border-transparent bg-transparent",
 } as const;
 

@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
+import { basePath } from "@/lib/basePath";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -47,20 +49,17 @@ export function Header() {
       <Container className="relative flex h-[76px] items-center justify-between">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center"
           onClick={() => setOpen(false)}
         >
-          <span aria-hidden="true" className="size-2 rounded-full bg-gold" />
-          <span className="text-[13px] font-semibold tracking-[0.2em]">
-            {site.name}
-          </span>
-          <span
-            aria-hidden="true"
-            className="hidden h-4 w-px bg-line-strong sm:block"
+          <Image
+            src={`${basePath}/brand/logo-black.png`}
+            alt={site.name}
+            width={639}
+            height={44}
+            priority
+            className="h-auto w-[160px] sm:w-[200px] lg:w-[230px]"
           />
-          <span className="hidden text-[11px] uppercase tracking-[0.18em] text-dim sm:block">
-            Запуск кофейни
-          </span>
         </Link>
 
         <nav
@@ -142,7 +141,7 @@ export function Header() {
                 <p className="mt-6 text-sm text-dim">
                   {site.email}
                   <br />
-                  <a href={site.telegram} className="text-muted hover:text-gold">
+                  <a href={site.telegram} className="text-muted hover:text-accent">
                     {site.telegramLabel}
                   </a>
                 </p>

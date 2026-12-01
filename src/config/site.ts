@@ -7,19 +7,20 @@ export type Founder = {
 };
 
 export const site = {
-  name: "КофеСтарт",
+  name: "Кофандр",
+  tagline: "Комплексные решения для кофейного бизнеса",
   courseName: "КофеСтарт",
   foundersLine: "Руслан Даудов и Валентин Сенькин",
   founders: [
     {
       name: "Руслан Даудов",
-      role: "Сооснователь «КофеСтарт»",
+      role: "Сооснователь «Кофандр»",
       photo: "/images/founders/ruslan-daudov.png",
       monogram: "РД",
     },
     {
       name: "Валентин Сенькин",
-      role: "Сооснователь «КофеСтарт»",
+      role: "Сооснователь «Кофандр»",
       photo: "/images/founders/valentin-senkin.png",
       monogram: "ВС",
     },

@@ -21,7 +21,7 @@ export function FAQ() {
                 Не нашли ответ?{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-gold underline underline-offset-4"
+                  className="text-accent underline underline-offset-4"
                 >
                   {site.email}
                 </a>
@@ -34,7 +34,7 @@ export function FAQ() {
               items={faq.items.map((item, index) => ({
                 id: `faq-${index}`,
                 trigger: (
-                  <span className="text-[15px] font-medium leading-snug tracking-[-0.01em] sm:text-base">
+                  <span className="font-sans text-[15px] font-medium normal-case leading-snug tracking-[-0.01em] sm:text-base">
                     {item.question}
                   </span>
                 ),

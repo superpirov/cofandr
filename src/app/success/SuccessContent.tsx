@@ -15,7 +15,7 @@ export function SuccessContent() {
     <section className="relative overflow-hidden pb-20 pt-32 sm:pb-28 lg:pb-32 lg:pt-40">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] max-w-full -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(199,165,107,0.10),transparent_65%)]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] max-w-full -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(237,113,29,0.12),transparent_65%)]"
       />
       <Container className="relative">
         {parsed.success ? (
@@ -31,7 +31,7 @@ export function SuccessContent() {
               <Button href="/#pricing">К тарифам</Button>
               <Link
                 href="/"
-                className="text-sm text-muted underline underline-offset-4 transition-colors hover:text-gold"
+                className="text-sm text-muted underline underline-offset-4 transition-colors hover:text-accent"
               >
                 На главную
               </Link>

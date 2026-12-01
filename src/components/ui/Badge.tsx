@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  recommended: "border-gold/40 bg-gold/[0.1] text-gold",
-  neutral: "border-line bg-white/[0.03] text-muted",
-  gold: "border-gold/30 text-gold",
+  recommended: "border-accent bg-accent text-[#2d2d2d]",
+  neutral: "border-line bg-surface text-muted",
+  accent: "border-accent/50 text-accent",
 } as const;
 
 export function Badge({

@@ -16,15 +16,15 @@ export function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[15%] -top-[20%] size-[720px] rounded-full bg-[radial-gradient(circle,rgba(199,165,107,0.11),transparent_65%)]"
+        className="pointer-events-none absolute -right-[15%] -top-[20%] size-[720px] rounded-full bg-[radial-gradient(circle,rgba(237,113,29,0.14),transparent_65%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-5 w-px bg-white/[0.035] sm:left-8 lg:left-12"
+        className="pointer-events-none absolute inset-y-0 left-5 w-px bg-fg/[0.06] sm:left-8 lg:left-12"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-5 w-px bg-white/[0.035] sm:right-8 lg:right-12"
+        className="pointer-events-none absolute inset-y-0 right-5 w-px bg-fg/[0.06] sm:right-8 lg:right-12"
       />
 
       <Container className="relative">
@@ -32,7 +32,7 @@ export function Hero() {
           <div>
             <Reveal>
               <p className="eyebrow flex flex-wrap items-center gap-3">
-                <span aria-hidden="true" className="h-px w-6 bg-gold/60" />
+                <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
                 {hero.eyebrow}
               </p>
             </Reveal>
@@ -71,14 +71,14 @@ export function Hero() {
                   <span key={item} className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
-                      className="size-1 rounded-full bg-gold/70"
+                      className="size-1 rounded-full bg-accent/70"
                     />
                     {item}
                   </span>
                 ))}
               </div>
               <p className="mt-5 flex items-center gap-2 text-xs text-dim">
-                <ShieldCheck className="size-3.5 text-gold/80" strokeWidth={1.6} />
+                <ShieldCheck className="size-3.5 text-accent/80" strokeWidth={1.6} />
                 Оплата через ЮKassa · доступ после подтверждения платежа
               </p>
             </Reveal>
@@ -87,7 +87,7 @@ export function Hero() {
           <Reveal delay={0.2} y={16} className="relative">
             <div
               aria-hidden="true"
-              className="absolute -right-3 -top-3 hidden h-full w-full rounded-[28px] border border-gold/15 sm:block"
+              className="absolute -right-3 -top-3 hidden h-full w-full rounded-[24px] border border-fg/20 sm:block"
             />
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {site.founders.map((founder, index) => (
@@ -99,8 +99,8 @@ export function Hero() {
               ))}
             </div>
             <div className="absolute -left-2 top-1/2 hidden -translate-y-1/2 items-center gap-3 rounded-full border border-line-strong bg-bg/80 px-4 py-2.5 backdrop-blur-md sm:flex lg:-left-6">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-gold" />
-              <Badge variant="gold" className="border-0 bg-transparent p-0">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+              <Badge variant="accent" className="border-0 bg-transparent p-0">
                 {hero.badge}
               </Badge>
             </div>
@@ -108,9 +108,7 @@ export function Hero() {
               <p className="text-[11px] uppercase tracking-[0.2em] text-dim">
                 {hero.portraitCaption}
               </p>
-              <p className="font-serif text-base italic text-muted">
-                {site.courseName}
-              </p>
+              <p className="font-sans text-sm text-muted">{site.courseName}</p>
             </div>
           </Reveal>
         </div>

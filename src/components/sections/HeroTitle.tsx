@@ -24,7 +24,7 @@ export function HeroTitle({
           key={line}
           className={cn(
             "block",
-            index === accentIndex && "serif-accent text-gold",
+            index === accentIndex && "display-accent text-accent-strong",
           )}
           variants={{
             hidden: { opacity: 0, y: 26 },

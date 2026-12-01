@@ -13,3 +13,4 @@ tsconfig.tsbuildinfo
 prisma/dev.db
 
 .qa
+brandbook

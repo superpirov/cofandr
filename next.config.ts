@@ -6,6 +6,8 @@ const isStaticExport = process.env.STATIC_EXPORT === "1";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Ручной префикс для next/image в статическом экспорте.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath ?? "" },
   ...(basePath ? { basePath } : {}),
   ...(isStaticExport
     ? {

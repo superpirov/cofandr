@@ -1,22 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const manrope = Manrope({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-manrope",
+/** Фирменные шрифты из брендбука: Helvetica — рабочий, TD Mars — акцентный. */
+const helvetica = localFont({
+  src: [
+    { path: "./fonts/helvetica-light.otf", weight: "300 400", style: "normal" },
+    { path: "./fonts/helvetica-medium.otf", weight: "500 700", style: "normal" },
+  ],
+  variable: "--font-helvetica",
   display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["cyrillic", "latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+const tdMars = localFont({
+  src: "./fonts/td-mars.otf",
+  weight: "400",
+  variable: "--font-td-mars",
   display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const title = `${site.name} — запуск кофейни с нуля`;
@@ -69,8 +74,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: "#f1ec8a",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,11 +84,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${manrope.variable} ${cormorant.variable}`}>
+    <html lang="ru" className={`${helvetica.variable} ${tdMars.variable}`}>
       <body className="min-h-svh bg-bg text-fg">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-btn focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-btn focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
         >
           К содержанию
         </a>

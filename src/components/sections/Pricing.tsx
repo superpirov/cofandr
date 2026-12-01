@@ -15,7 +15,7 @@ export function Pricing() {
       <ViewTracker sectionId="pricing" event="pricing_view" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-10 h-[420px] w-[900px] max-w-full -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(199,165,107,0.07),transparent_65%)]"
+        className="pointer-events-none absolute left-1/2 top-10 h-[420px] w-[900px] max-w-full -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(237,113,29,0.10),transparent_65%)]"
       />
       <Container className="relative">
         <Reveal>
@@ -33,16 +33,16 @@ export function Pricing() {
               key={plan.id}
               delay={index * 0.07}
               className={cn(
-                "h-full",
+                "h-full min-w-0",
                 plan.id === "vip" && "md:col-span-2 lg:col-span-1",
               )}
             >
               <article
                 className={cn(
-                  "relative flex h-full flex-col rounded-[24px] border p-6 sm:p-7",
+                  "relative flex h-full flex-col rounded-[24px] border p-6 transition-colors duration-300 sm:p-7",
                   plan.highlighted
-                    ? "border-gold/40 bg-surface shadow-gold"
-                    : "border-line bg-surface/40",
+                    ? "border-accent bg-surface shadow-accent"
+                    : "border-line bg-surface hover:border-accent/50",
                 )}
               >
                 {plan.badge ? (
@@ -52,20 +52,20 @@ export function Pricing() {
                 ) : null}
 
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.22em]">
+                  <h3 className="font-display text-[15px] tracking-[0.08em]">
                     {plan.name}
                   </h3>
                   {plan.id === "vip" ? (
                     <span
                       aria-hidden="true"
-                      className="size-1.5 rotate-45 bg-gold"
+                      className="size-1.5 rotate-45 bg-accent"
                     />
                   ) : null}
                 </div>
                 <p className="mt-2 text-sm text-muted">{plan.description}</p>
 
                 <div className="mt-7 flex flex-wrap items-end gap-3">
-                  <span className="text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none tracking-[-0.04em]">
+                  <span className="font-display text-[clamp(1.5rem,2.2vw,1.75rem)] leading-none">
                     {formatPrice(plan.price, plan.currency)}
                   </span>
                   {plan.oldPrice ? (
@@ -84,7 +84,7 @@ export function Pricing() {
                       className="flex items-start gap-3 text-sm leading-relaxed text-muted"
                     >
                       <Check
-                        className="mt-0.5 size-4 shrink-0 text-gold"
+                        className="mt-0.5 size-4 shrink-0 text-accent"
                         strokeWidth={1.8}
                       />
                       {feature}
@@ -104,7 +104,7 @@ export function Pricing() {
                     plan.highlighted
                       ? "primary"
                       : plan.id === "vip"
-                        ? "gold"
+                        ? "accent"
                         : "secondary"
                   }
                   className="mt-5"
@@ -121,7 +121,7 @@ export function Pricing() {
             <Link
               href="/legal/offer"
               prefetch={false}
-              className="text-muted underline underline-offset-4 hover:text-gold"
+              className="text-muted underline underline-offset-4 hover:text-accent"
             >
               публичной оферты
             </Link>{" "}
@@ -129,7 +129,7 @@ export function Pricing() {
             <Link
               href="/legal/privacy"
               prefetch={false}
-              className="text-muted underline underline-offset-4 hover:text-gold"
+              className="text-muted underline underline-offset-4 hover:text-accent"
             >
               политики конфиденциальности
             </Link>

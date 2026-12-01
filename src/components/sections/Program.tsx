@@ -19,7 +19,7 @@ export function Program() {
                 description={program.description}
               />
               <div className="mt-8 hidden lg:block">
-                <Button href="#pricing" variant="gold">
+                <Button href="#pricing" variant="accent">
                   Выбрать тариф
                   <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Button>
@@ -34,11 +34,11 @@ export function Program() {
                 id: module.number,
                 trigger: (
                   <span className="flex items-center gap-5 sm:gap-8">
-                    <span className="w-9 shrink-0 font-serif text-2xl italic text-gold/55 sm:w-12 sm:text-4xl">
+                    <span className="w-16 shrink-0 font-display text-xl text-accent-strong sm:w-[88px] sm:text-3xl">
                       {module.number}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-lg font-medium tracking-[-0.015em] sm:text-2xl">
+                      <span className="block font-sans text-lg font-medium normal-case tracking-[-0.015em] sm:text-2xl">
                         {module.title}
                       </span>
                       <span className="mt-1.5 block text-[11px] uppercase tracking-[0.14em] text-dim">
@@ -48,7 +48,7 @@ export function Program() {
                   </span>
                 ),
                 content: (
-                  <div className="sm:pl-[80px]">
+                  <div className="sm:pl-[120px]">
                     <p className="max-w-[520px] text-sm leading-relaxed text-muted">
                       {module.summary}
                     </p>
@@ -60,14 +60,14 @@ export function Program() {
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-[7px] h-px w-3 shrink-0 bg-gold/60"
+                            className="mt-[7px] h-px w-3 shrink-0 bg-accent/60"
                           />
                           {lesson}
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-6 rounded-[14px] border border-gold/20 bg-gold/[0.04] p-5">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                    <div className="mt-6 rounded-[14px] border border-accent/30 bg-surface p-5">
+                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-dim">
                         Результат модуля
                       </p>
                       <p className="mt-2 text-[13px] leading-relaxed text-fg/90">
@@ -78,11 +78,11 @@ export function Program() {
                 ),
               }))}
             />
-            <div className="mt-4 rounded-[20px] border border-gold/20 bg-gold/[0.04] p-6 sm:p-7">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+            <div className="mt-4 rounded-[20px] border border-accent/30 bg-surface p-6 sm:p-7">
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-dim">
                 Дополнительно
               </p>
-              <p className="mt-3 text-[15px] font-medium">
+              <p className="mt-3 font-sans text-[15px] font-medium normal-case">
                 {program.bonus.title}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -90,7 +90,7 @@ export function Program() {
               </p>
             </div>
             <div className="mt-8 lg:hidden">
-              <Button href="#pricing" variant="gold" className="w-full sm:w-auto">
+              <Button href="#pricing" variant="accent" className="w-full sm:w-auto">
                 Выбрать тариф
                 <ArrowUpRight className="size-4" />
               </Button>

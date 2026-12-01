@@ -21,11 +21,11 @@ export function Problems() {
           <div className="grid gap-4 sm:grid-cols-2">
             {problems.items.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06}>
-                <div className="group h-full rounded-[20px] border border-line bg-surface/40 p-6 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-surface sm:p-7">
-                  <span className="font-serif text-2xl italic text-gold/60 transition-colors duration-300 group-hover:text-gold">
+                <div className="group h-full rounded-[20px] border border-line bg-surface p-6 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover sm:p-7">
+                  <span className="font-display text-2xl text-accent-strong transition-colors duration-300">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-6 text-lg font-medium tracking-[-0.01em]">
+                  <h3 className="mt-6 font-sans text-lg font-medium normal-case tracking-[-0.01em]">
                     {item.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">

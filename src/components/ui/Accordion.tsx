@@ -41,7 +41,7 @@ export function Accordion({
                 aria-controls={`accordion-panel-${item.id}`}
                 onClick={() => setOpenId(open ? null : item.id)}
                 className={cn(
-                  "flex w-full items-center gap-5 py-6 text-left transition-colors duration-300 hover:text-gold sm:py-7",
+                  "flex w-full items-center gap-5 py-6 text-left transition-colors duration-300 hover:text-accent sm:py-7",
                   triggerClassName,
                 )}
               >

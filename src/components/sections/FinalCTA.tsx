@@ -10,14 +10,14 @@ export function FinalCTA() {
     <section className="pb-20 pt-4 sm:pb-24 lg:pb-32">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-[28px] border border-gold/20 bg-bg-soft px-6 py-16 text-center sm:px-10 sm:py-20 lg:py-24">
+          <div className="theme-blue relative overflow-hidden rounded-[28px] border border-line bg-blue px-6 py-16 text-center text-fg sm:px-10 sm:py-20 lg:py-24">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(199,165,107,0.22),transparent_60%)]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(241,236,138,0.16),transparent_60%)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-16 top-0 h-px gold-rule"
+              className="pointer-events-none absolute inset-x-16 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(241,236,138,0.6),transparent)]"
             />
             <div aria-hidden="true" className="noise absolute inset-0" />
 
@@ -29,7 +29,7 @@ export function FinalCTA() {
                     key={line}
                     className={cn(
                       "block",
-                      index === finalCta.accentIndex && "serif-accent text-gold",
+                      index === finalCta.accentIndex && "text-[#fefefe]",
                     )}
                   >
                     {line}

@@ -40,12 +40,12 @@ export default async function LegalPage({
         <div className="mx-auto max-w-[760px]">
           <Link
             href="/"
-            className="text-[11px] uppercase tracking-[0.2em] text-dim transition-colors hover:text-gold"
+            className="text-[11px] uppercase tracking-[0.2em] text-dim transition-colors hover:text-accent"
           >
             ← На главную
           </Link>
           <p className="eyebrow mt-8">Правовая информация</p>
-          <h1 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+          <h1 className="mt-5 font-sans text-[clamp(1.75rem,3.4vw,2.5rem)] font-medium normal-case leading-[1.12] tracking-[-0.02em]">
             {doc.title}
           </h1>
           <p className="mt-4 text-xs text-dim">Редакция от {doc.updated}</p>
@@ -79,7 +79,7 @@ export default async function LegalPage({
                   <Link
                     href={`/legal/${item.slug}`}
                     prefetch={false}
-                    className="text-muted underline underline-offset-4 transition-colors hover:text-gold"
+                    className="text-muted underline underline-offset-4 transition-colors hover:text-accent"
                   >
                     {item.shortTitle}
                   </Link>

@@ -5,7 +5,10 @@ import { cn } from "@/lib/utils";
 
 export function SocialProof() {
   return (
-    <section aria-label="Ключевые показатели программы" className="border-y border-line">
+    <section
+      aria-label="Ключевые показатели программы"
+      className="theme-ink border-y border-line bg-ink text-fg"
+    >
       <Container>
         <dl className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, index) => (
@@ -22,7 +25,7 @@ export function SocialProof() {
             >
               <dt className="text-[13px] text-muted">{stat.label}</dt>
               <dd className="mt-3 flex items-baseline gap-2">
-                <span className="text-[clamp(2.25rem,4vw,3.25rem)] font-medium leading-none tracking-[-0.04em]">
+                <span className="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
                   {stat.value}
                 </span>
                 <span className="text-[11px] uppercase tracking-[0.14em] text-dim">

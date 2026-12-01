@@ -15,7 +15,7 @@ export function PaymentButton({
 }: {
   planId: string;
   planName: string;
-  variant?: "primary" | "secondary" | "gold";
+  variant?: "primary" | "secondary" | "accent";
   className?: string;
 }) {
   const [loading, setLoading] = useState(false);

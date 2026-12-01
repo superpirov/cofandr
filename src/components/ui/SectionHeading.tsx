@@ -28,7 +28,7 @@ export function SectionHeading({
     >
       {eyebrow ? (
         <p className="eyebrow flex items-center gap-3">
-          <span aria-hidden="true" className="h-px w-6 bg-gold/60" />
+          <span aria-hidden="true" className="h-px w-6 bg-accent/60" />
           {eyebrow}
         </p>
       ) : null}

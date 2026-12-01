@@ -106,7 +106,7 @@ export function PaymentStatus({ orderId }: { orderId: string }) {
   }
 
   const summary = order ? (
-    <div className="mx-auto mt-8 w-full max-w-[360px] rounded-[16px] border border-line bg-surface/40 px-5 py-4 text-sm">
+    <div className="mx-auto mt-8 w-full max-w-[360px] rounded-[16px] border border-line bg-surface px-5 py-4 text-sm">
       <div className="flex items-center justify-between gap-4">
         <span className="text-dim">Тариф</span>
         <span className="font-medium">{order.planName}</span>
@@ -122,7 +122,7 @@ export function PaymentStatus({ orderId }: { orderId: string }) {
         <button
           type="button"
           onClick={copyOrderId}
-          className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-gold"
+          className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted transition-colors hover:text-accent"
         >
           {copied ? "Скопировано" : orderId.slice(0, 12)}
           <Copy className="size-3" strokeWidth={1.6} />
@@ -135,11 +135,11 @@ export function PaymentStatus({ orderId }: { orderId: string }) {
     <div className="mx-auto max-w-[620px] text-center">
       {view === "checking" || view === "pending" ? (
         <>
-          <span className="mx-auto grid size-16 place-items-center rounded-full border border-gold/25 bg-gold/[0.06]">
+          <span className="mx-auto grid size-16 place-items-center rounded-full border border-accent/25 bg-accent/[0.06]">
             {view === "checking" ? (
-              <Loader2 className="size-6 animate-spin text-gold" strokeWidth={1.6} />
+              <Loader2 className="size-6 animate-spin text-accent" strokeWidth={1.6} />
             ) : (
-              <Clock className="size-6 text-gold" strokeWidth={1.6} />
+              <Clock className="size-6 text-accent" strokeWidth={1.6} />
             )}
           </span>
           <h1 className="h-section mt-7">
@@ -230,7 +230,7 @@ export function PaymentStatus({ orderId }: { orderId: string }) {
             </Button>
           </div>
           <p className="mt-6 text-xs text-dim">
-            <Link href="/" className="underline underline-offset-4 hover:text-gold">
+            <Link href="/" className="underline underline-offset-4 hover:text-accent">
               Вернуться на главную
             </Link>
           </p>

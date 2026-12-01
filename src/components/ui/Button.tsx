@@ -4,16 +4,17 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "bg-gold text-[#0b0b0d] hover:bg-gold-hover shadow-[0_18px_50px_-24px_rgba(199,165,107,0.7)]",
+    "bg-accent text-[#2d2d2d] hover:bg-[#f2884a] shadow-[0_16px_36px_-22px_rgba(237,113,29,0.75)]",
   secondary:
-    "border border-line-strong bg-white/[0.02] text-fg hover:bg-white/[0.06] hover:border-white/25",
-  gold: "border border-gold/45 bg-gold/[0.06] text-gold hover:bg-gold/[0.12] hover:border-gold/70",
+    "border border-line-strong bg-transparent text-fg hover:border-fg hover:bg-surface",
+  accent:
+    "border border-accent/50 bg-transparent text-accent hover:bg-accent hover:text-[#2d2d2d] hover:border-accent",
   ghost: "text-muted hover:text-fg",
 } as const;
 
 const sizes = {
-  md: "h-12 px-6 text-sm",
-  lg: "h-14 px-7 text-[15px]",
+  md: "h-12 px-6 text-[13px]",
+  lg: "h-14 px-7 text-sm",
 } as const;
 
 type CommonProps = {
