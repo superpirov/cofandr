@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  recommended: "border-accent bg-accent text-[#2d2d2d]",
+  recommended: "border-ink bg-ink text-accent",
   neutral: "border-line bg-surface text-muted",
-  accent: "border-accent/50 text-accent",
+  accent: "border-accent/60 text-accent",
 } as const;
 
 export function Badge({

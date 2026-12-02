@@ -3,12 +3,13 @@ import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { site } from "@/config/site";
 import { basePath } from "@/lib/basePath";
+import { typo } from "@/lib/typo";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="theme-ink bg-ink text-fg">
+    <footer className="border-t border-line">
       <Container className="py-16 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.1fr]">
           <div>
@@ -22,8 +23,8 @@ export function Footer() {
               />
             </Link>
             <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-muted">
-              {site.tagline}. «КофеСтарт» — практическая программа по запуску
-              кофейни от владельцев 8+ действующих точек.
+              {typo(site.tagline)}. «КофеСтарт» — практическая программа по
+              запуску кофейни от владельцев 8+ действующих точек.
             </p>
             <div className="mt-6 flex flex-col gap-1 text-sm">
               <a

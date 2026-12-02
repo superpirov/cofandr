@@ -53,7 +53,7 @@ export function Header() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src={`${basePath}/brand/logo-black.png`}
+            src={`${basePath}/brand/logo-yellow.png`}
             alt={site.name}
             width={639}
             height={44}

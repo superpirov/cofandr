@@ -2,19 +2,20 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { typo } from "@/lib/typo";
 
 export function HeroTitle({
   lines,
-  accentIndex,
+  accentIndex = -1,
 }: {
   lines: readonly string[];
-  accentIndex: number;
+  accentIndex?: number;
 }) {
   const reduce = useReducedMotion();
 
   return (
     <motion.h1
-      className="h-display"
+      className="h-display text-center"
       initial={reduce ? "show" : "hidden"}
       animate="show"
       variants={{ show: { transition: { staggerChildren: 0.09 } } }}
@@ -24,7 +25,7 @@ export function HeroTitle({
           key={line}
           className={cn(
             "block",
-            index === accentIndex && "display-accent text-accent-strong",
+            index === accentIndex && "text-accent-strong",
           )}
           variants={{
             hidden: { opacity: 0, y: 26 },
@@ -32,7 +33,7 @@ export function HeroTitle({
           }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
-          {line}
+          {typo(line)}
         </motion.span>
       ))}
     </motion.h1>

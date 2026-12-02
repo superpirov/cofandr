@@ -8,6 +8,7 @@ import {
   testimonialsSection,
 } from "@/config/testimonials";
 import { site } from "@/config/site";
+import { typo } from "@/lib/typo";
 
 const proofIcons = [Building2, ShoppingBag, MapPin];
 
@@ -30,15 +31,15 @@ export function Testimonials() {
                 <figure className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-7">
                   <Quote className="size-5 text-accent" strokeWidth={1.5} />
                   <blockquote className="mt-5 flex-1 text-[15px] leading-relaxed text-fg/90">
-                    {item.quote}
+                    {typo(item.quote)}
                   </blockquote>
                   {item.result ? (
-                    <p className="mt-5 text-[13px] text-accent">{item.result}</p>
+                    <p className="mt-5 text-[13px] text-accent">{typo(item.result)}</p>
                   ) : null}
                   <figcaption className="mt-6 border-t border-line pt-5">
                     <p className="text-sm font-medium">{item.name}</p>
                     {item.role ? (
-                      <p className="mt-0.5 text-xs text-dim">{item.role}</p>
+                      <p className="mt-0.5 text-xs text-dim">{typo(item.role)}</p>
                     ) : null}
                   </figcaption>
                 </figure>
@@ -51,7 +52,7 @@ export function Testimonials() {
               {proofPoints.map((point, index) => {
                 const Icon = proofIcons[index] ?? MapPin;
                 return (
-                  <Reveal key={point.title} delay={index * 0.06}>
+                  <Reveal key={typo(point.title)} delay={index * 0.06}>
                     <article className="h-full rounded-[20px] border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-7">
                       <Icon
                         className="size-5 text-accent"
@@ -59,10 +60,10 @@ export function Testimonials() {
                         aria-hidden="true"
                       />
                       <h3 className="mt-5 font-sans text-lg font-medium normal-case tracking-[-0.01em]">
-                        {point.title}
+                        {typo(point.title)}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">
-                        {point.text}
+                        {typo(point.text)}
                       </p>
                     </article>
                   </Reveal>

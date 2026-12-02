@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { legalDocuments, getLegalDocument } from "@/config/legal";
+import { typo } from "@/lib/typo";
 
 export function generateStaticParams() {
   return legalDocuments.map((doc) => ({ slug: doc.slug }));
@@ -46,22 +47,24 @@ export default async function LegalPage({
           </Link>
           <p className="eyebrow mt-8">Правовая информация</p>
           <h1 className="mt-5 font-sans text-[clamp(1.75rem,3.4vw,2.5rem)] font-medium normal-case leading-[1.12] tracking-[-0.02em]">
-            {doc.title}
+            {typo(doc.title)}
           </h1>
           <p className="mt-4 text-xs text-dim">Редакция от {doc.updated}</p>
 
           <div className="prose-legal mt-10">
-            <p className="text-[15px] leading-relaxed text-muted">{doc.intro}</p>
+            <p className="text-[15px] leading-relaxed text-muted">
+              {typo(doc.intro)}
+            </p>
             {doc.sections.map((section) => (
               <section key={section.title}>
-                <h2>{section.title}</h2>
+                <h2>{typo(section.title)}</h2>
                 {section.paragraphs?.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph}>{typo(paragraph)}</p>
                 ))}
                 {section.list ? (
                   <ul>
                     {section.list.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item}>{typo(item)}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -81,7 +84,7 @@ export default async function LegalPage({
                     prefetch={false}
                     className="text-muted underline underline-offset-4 transition-colors hover:text-accent"
                   >
-                    {item.shortTitle}
+                    {typo(item.shortTitle)}
                   </Link>
                 </li>
               ))}

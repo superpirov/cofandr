@@ -8,6 +8,7 @@ import { PaymentButton } from "@/components/payment/PaymentButton";
 import { ViewTracker } from "@/components/analytics/ViewTracker";
 import { pricingPlans, pricingSection } from "@/config/pricing";
 import { cn, formatPrice } from "@/lib/utils";
+import { typo } from "@/lib/typo";
 
 export function Pricing() {
   return (
@@ -41,13 +42,13 @@ export function Pricing() {
                 className={cn(
                   "relative flex h-full flex-col rounded-[24px] border p-6 transition-colors duration-300 sm:p-7",
                   plan.highlighted
-                    ? "border-accent bg-surface shadow-accent"
-                    : "border-line bg-surface hover:border-accent/50",
+                    ? "theme-yellow border-transparent bg-yellow text-ink shadow-[0_30px_70px_-40px_rgba(0,0,0,0.9)]"
+                    : "border-line bg-surface hover:border-accent/60",
                 )}
               >
                 {plan.badge ? (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <Badge variant="recommended">{plan.badge}</Badge>
+                    <Badge variant="recommended">{typo(plan.badge)}</Badge>
                   </div>
                 ) : null}
 
@@ -62,7 +63,7 @@ export function Pricing() {
                     />
                   ) : null}
                 </div>
-                <p className="mt-2 text-sm text-muted">{plan.description}</p>
+                <p className="mt-2 text-sm text-muted">{typo(plan.description)}</p>
 
                 <div className="mt-7 flex flex-wrap items-end gap-3">
                   <span className="font-display text-[clamp(1.5rem,2.2vw,1.75rem)] leading-none">
@@ -85,16 +86,16 @@ export function Pricing() {
                     >
                       <Check
                         className="mt-0.5 size-4 shrink-0 text-accent"
-                        strokeWidth={1.8}
+                        strokeWidth={2}
                       />
-                      {feature}
+                      {typo(feature)}
                     </li>
                   ))}
                 </ul>
 
                 <p className="mt-6 flex items-center gap-2 text-xs text-dim">
                   <Clock className="size-3.5" strokeWidth={1.6} />
-                  {plan.accessLabel}
+                  {typo(plan.accessLabel)}
                 </p>
 
                 <PaymentButton

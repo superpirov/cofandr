@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "bg-accent text-[#2d2d2d] hover:bg-[#f2884a] shadow-[0_16px_36px_-22px_rgba(237,113,29,0.75)]",
+    "bg-orange text-ink hover:bg-[#f2884a] shadow-[0_16px_36px_-22px_rgba(237,113,29,0.75)]",
   secondary:
     "border border-line-strong bg-transparent text-fg hover:border-fg hover:bg-surface",
   accent:
-    "border border-accent/50 bg-transparent text-accent hover:bg-accent hover:text-[#2d2d2d] hover:border-accent",
+    "border border-accent/60 bg-transparent text-accent hover:bg-accent hover:text-ink hover:border-accent",
   ghost: "text-muted hover:text-fg",
 } as const;
 

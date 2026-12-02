@@ -10,8 +10,8 @@ function hasPhoto(src: string) {
 }
 
 /**
- * Карточка основателя. Фото подхватывается из /public/images/founders/,
- * пока файла нет — показывается монограмма, а не выдуманное лицо.
+ * Основатель: вырезанное фото на тёмном фоне и жёлтая плашка с именем.
+ * Пока файла нет — показывается монограмма, а не выдуманное лицо.
  */
 export function FounderCard({
   founder,
@@ -26,25 +26,19 @@ export function FounderCard({
   const src = `${basePath}${founder.photo}`;
 
   return (
-    <figure
-      className={cn(
-        "overflow-hidden rounded-[20px] border border-line bg-surface text-fg",
-        className,
-      )}
-    >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#f3efe0]">
+    <figure className={cn("relative flex min-w-0 flex-col", className)}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden">
         {photo ? (
           <Image
             src={src}
             alt={`${founder.name} — ${founder.role}`}
             fill
             priority={priority}
-            sizes="(min-width: 1024px) 280px, 45vw"
-            /* Фото на белом фоне: multiply убирает белый прямоугольник. */
-            className="object-cover object-top mix-blend-multiply"
+            sizes="(min-width: 1024px) 320px, 45vw"
+            className="object-contain object-bottom"
           />
         ) : (
-          <div className="relative flex h-full flex-col items-center justify-center gap-3">
+          <div className="flex h-full flex-col items-center justify-center gap-3">
             <span
               aria-hidden="true"
               className="font-display text-[clamp(3rem,7vw,5rem)] leading-none text-accent"
@@ -58,11 +52,11 @@ export function FounderCard({
         )}
       </div>
 
-      <figcaption className="px-4 pb-4 pt-3">
-        <p className="font-sans text-[13px] font-semibold leading-tight">
+      <figcaption className="relative z-10 -mt-5 rounded-[6px] bg-yellow px-4 py-3 text-ink shadow-[0_16px_36px_-24px_rgba(0,0,0,0.9)] sm:-mt-6 sm:px-5">
+        <p className="font-sans text-[13px] font-medium leading-tight sm:text-sm">
           {founder.name}
         </p>
-        <p className="mt-1 font-sans text-[10px] uppercase leading-relaxed tracking-[0.12em] text-dim">
+        <p className="mt-1 font-sans text-[9px] uppercase leading-snug tracking-[0.14em] text-ink/70">
           {founder.role}
         </p>
       </figcaption>

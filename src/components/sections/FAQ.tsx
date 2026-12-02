@@ -4,6 +4,7 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Reveal } from "@/components/ui/Reveal";
 import { faq } from "@/config/faq";
 import { site } from "@/config/site";
+import { typo } from "@/lib/typo";
 
 export function FAQ() {
   return (
@@ -35,12 +36,12 @@ export function FAQ() {
                 id: `faq-${index}`,
                 trigger: (
                   <span className="font-sans text-[15px] font-medium normal-case leading-snug tracking-[-0.01em] sm:text-base">
-                    {item.question}
+                    {typo(item.question)}
                   </span>
                 ),
                 content: (
                   <p className="max-w-[620px] text-sm leading-relaxed text-muted">
-                    {item.answer}
+                    {typo(item.answer)}
                   </p>
                 ),
               }))}

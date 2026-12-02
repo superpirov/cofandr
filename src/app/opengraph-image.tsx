@@ -17,23 +17,10 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#f1ec8a",
-          color: "#2d2d2d",
-          position: "relative",
+          backgroundColor: "#1b1b1b",
+          color: "#fefefe",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            right: -140,
-            bottom: -200,
-            width: 520,
-            height: 520,
-            borderRadius: 999,
-            backgroundColor: "#4d6080",
-          }}
-        />
-
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
@@ -43,7 +30,14 @@ export default function OpenGraphImage() {
               backgroundColor: "#ed711d",
             }}
           />
-          <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: 3 }}>
+          <div
+            style={{
+              fontSize: 30,
+              fontWeight: 700,
+              letterSpacing: 3,
+              color: "#f1ec8a",
+            }}
+          >
             {site.name.toUpperCase()}
           </div>
           <div
@@ -51,7 +45,7 @@ export default function OpenGraphImage() {
               marginLeft: "auto",
               fontSize: 20,
               letterSpacing: 3,
-              color: "#4d6080",
+              color: "rgba(254,254,254,0.6)",
             }}
           >
             КОФЕЙНЫЙ БИЗНЕС
@@ -59,20 +53,27 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <div style={{ fontSize: 80, fontWeight: 700, lineHeight: 1 }}>
+          <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1 }}>
             КОФЕЙНЯ С НУЛЯ
           </div>
           <div
             style={{
-              fontSize: 80,
+              fontSize: 88,
               fontWeight: 700,
               lineHeight: 1,
-              color: "#ed711d",
+              color: "#f1ec8a",
             }}
           >
             НА ОПЫТЕ 8+ ТОЧЕК
           </div>
-          <div style={{ fontSize: 26, color: "#4a4a44", maxWidth: 780, marginTop: 10 }}>
+          <div
+            style={{
+              fontSize: 26,
+              color: "rgba(254,254,254,0.7)",
+              maxWidth: 820,
+              marginTop: 10,
+            }}
+          >
             Практическая программа по запуску кофейни от владельцев действующих
             точек.
           </div>
@@ -83,17 +84,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "2px solid rgba(45,45,45,0.25)",
+            borderTop: "2px solid rgba(254,254,254,0.16)",
             paddingTop: 24,
             fontSize: 19,
             letterSpacing: 1,
-            color: "#4a4a44",
+            color: "rgba(254,254,254,0.6)",
           }}
         >
           <span>БОЛЕЕ 7 ЛЕТ В КОФЕЙНОМ БИЗНЕСЕ</span>
-          <span style={{ color: "#4d6080" }}>
-            {site.tagline.toUpperCase()}
-          </span>
+          <span style={{ color: "#ed711d" }}>{site.tagline.toUpperCase()}</span>
         </div>
       </div>
     ),
