@@ -84,10 +84,9 @@ export function Pricing() {
                       key={feature}
                       className="flex items-start gap-3 text-sm leading-relaxed text-muted"
                     >
-                      <Check
-                        className="mt-0.5 size-4 shrink-0 text-accent"
-                        strokeWidth={2}
-                      />
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-blue text-yellow">
+                        <Check className="size-3" strokeWidth={2.4} />
+                      </span>
                       {typo(feature)}
                     </li>
                   ))}
